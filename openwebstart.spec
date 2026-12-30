@@ -8,7 +8,7 @@
 # OpenWebStart from downloading the main viewer jar.
 
 %global oo_path /opt/OpenWebStart
-%global deb_underscored 1_14_1
+%global deb_underscored 1_15_0
 
 # Skip RPM's default build-post processing for binary repacks: no debug
 # extraction, no strip (binaries are already stripped by upstream), no
@@ -21,7 +21,7 @@
 AutoReqProv: no
 
 Name:           openwebstart
-Version:        1.14.1
+Version:        1.15.0
 Release:        1%{?dist}
 Summary:        Java Web Start replacement that opens .jnlp files
 
@@ -107,6 +107,13 @@ update-desktop-database  %{_datadir}/applications &>/dev/null || :
 %{_datadir}/mime/packages/openwebstart.xml
 
 %changelog
+* Wed Dec 30 2026 Zoltan Szepesi <2dcube01@gmail.com> - 1.15.0-1
+- Update to upstream OpenWebStart 1.15.0 (bundled JRE 11.0.33.1; can run
+  applications on Java 25 if the user explicitly allows running them without
+  the security sandbox)
+- javaws wrapper: honor JAVAWS_NO_KEEPALIVE_FIX=1, the opt-out that the
+  README described but the wrapper ignored
+
 * Sun Nov 15 2026 Zoltan Szepesi <2dcube01@gmail.com> - 1.14.1-1
 - Update to upstream OpenWebStart 1.14.1 (bundled JRE 11.0.33; blocks the
   compromised eMudhra intermediate CA certificates)

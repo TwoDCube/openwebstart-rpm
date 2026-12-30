@@ -14,8 +14,18 @@
 # This wrapper is invoked transparently in place of the upstream javaws
 # binary (the real one is shipped at $OWS_DIR/javaws.real). It is a no-op
 # on hardware whose HTTPS server handles keep-alive correctly.
+#
+# Set JAVAWS_NO_KEEPALIVE_FIX=1 to turn the workaround off. An empty value or
+# 0 leaves it on, so that "=0" does not switch it off by surprise.
 
 OWS_DIR=/opt/OpenWebStart
+
+# Opt-out: launch the real javaws before anything below touches the user's
+# deployment.properties or JAVAWS_VM_ARGS.
+case "${JAVAWS_NO_KEEPALIVE_FIX-}" in
+    ''|0) ;;
+    *) exec "$OWS_DIR/javaws.real" "$@" ;;
+esac
 
 # Ensure -Dhttp.keepAlive is on the user's OWS argument whitelist so the
 # JNLP runtime accepts it. OWS only forwards JVM args from JAVAWS_VM_ARGS

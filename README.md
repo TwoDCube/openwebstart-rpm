@@ -59,7 +59,10 @@ the bug.
 
 The wrapper is a no-op for any HTTPS server that handles keep-alive
 correctly. To opt out, set `JAVAWS_NO_KEEPALIVE_FIX=1` in your
-environment or invoke `/opt/OpenWebStart/javaws.real` directly.
+environment or invoke `/opt/OpenWebStart/javaws.real` directly. The
+wrapper then changes neither `deployment.properties` nor
+`JAVAWS_VM_ARGS`. A whitelist line from an earlier launch stays in the
+file; it only permits the two properties and does not set them.
 
 ## Building locally
 
